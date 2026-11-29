@@ -1,0 +1,973 @@
+{
+  "flowContents": {
+    "identifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+    "instanceIdentifier": "22f287f8-01a2-1000-0712-b27cdc6269fb",
+    "name": "Limpieza con Apache NiFi",
+    "comments": "",
+    "position": { "x": 0.0, "y": 0.0 },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "e6dd211c-16be-38ce-8d4c-0f80d31582d1",
+        "instanceIdentifier": "23235083-01a2-1000-0df2-4fe201339d35",
+        "name": "PutMongoRecord",
+        "comments": "",
+        "position": { "x": -368.0, "y": 192.0 },
+        "type": "org.apache.nifi.processors.mongodb.PutMongoRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-mongodb-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "mongo-client-service": "3b90db6c-363c-3736-b94a-8427c55a2296",
+          "ordered": "False",
+          "insert_count": "100",
+          "update-key-fields": null,
+          "Mongo Collection Name": "reacciones_limpias",
+          "update-mode": "one",
+          "record-reader": "99d1d210-ebf7-3475-bf3f-d7e1c2039785",
+          "bypass-validation": "False",
+          "Mongo Database Name": "contentflow"
+        },
+        "propertyDescriptors": {
+          "mongo-client-service": {
+            "name": "mongo-client-service",
+            "displayName": "Client Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ordered": {
+            "name": "ordered",
+            "displayName": "Ordered",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "insert_count": {
+            "name": "insert_count",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "update-key-fields": {
+            "name": "update-key-fields",
+            "displayName": "Update Key Fields",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mongo Collection Name": {
+            "name": "Mongo Collection Name",
+            "displayName": "Mongo Collection Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "update-mode": {
+            "name": "update-mode",
+            "displayName": "Update Mode",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "bypass-validation": {
+            "name": "bypass-validation",
+            "displayName": "Bypass Validation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mongo Database Name": {
+            "name": "Mongo Database Name",
+            "displayName": "Mongo Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": ["success"],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "002e865d-b8e4-3e5b-ac4c-d89e9d23c169",
+        "instanceIdentifier": "2322e5cf-01a2-1000-bf02-4ebec380bd71",
+        "name": "GetMongo",
+        "comments": "",
+        "position": { "x": -344.0, "y": -264.0 },
+        "type": "org.apache.nifi.processors.mongodb.GetMongo",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-mongodb-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "mongo-client-service": "3b90db6c-363c-3736-b94a-8427c55a2296",
+          "mongo-charset": "UTF-8",
+          "Query": "{}",
+          "mongo-date-format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+          "json-type": "Standard",
+          "Projection": "{\"_id\": 0}",
+          "Mongo Database Name": "contentflow",
+          "mongo-query-attribute": null,
+          "results-per-flowfile": "5000",
+          "Batch Size": null,
+          "Mongo Collection Name": "reacciones",
+          "Sort": null,
+          "use-pretty-printing": "true",
+          "Limit": null,
+          "get-mongo-send-empty": "false"
+        },
+        "propertyDescriptors": {
+          "mongo-client-service": {
+            "name": "mongo-client-service",
+            "displayName": "Client Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mongo-charset": {
+            "name": "mongo-charset",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Query": {
+            "name": "Query",
+            "displayName": "Query",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mongo-date-format": {
+            "name": "mongo-date-format",
+            "displayName": "Date Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "json-type": {
+            "name": "json-type",
+            "displayName": "JSON Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Projection": {
+            "name": "Projection",
+            "displayName": "Projection",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mongo Database Name": {
+            "name": "Mongo Database Name",
+            "displayName": "Mongo Database Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mongo-query-attribute": {
+            "name": "mongo-query-attribute",
+            "displayName": "Query Output Attribute",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "results-per-flowfile": {
+            "name": "results-per-flowfile",
+            "displayName": "Results Per FlowFile",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mongo Collection Name": {
+            "name": "Mongo Collection Name",
+            "displayName": "Mongo Collection Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Sort": {
+            "name": "Sort",
+            "displayName": "Sort",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "use-pretty-printing": {
+            "name": "use-pretty-printing",
+            "displayName": "Pretty Print Results JSON",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Limit": {
+            "name": "Limit",
+            "displayName": "Limit",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "get-mongo-send-empty": {
+            "name": "get-mongo-send-empty",
+            "displayName": "Send Empty Result",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "1 day",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": ["original"],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "87f701b5-48cb-3058-911e-9e98d12b4e8b",
+        "instanceIdentifier": "23231f4f-01a2-1000-393f-9551a9b0f64f",
+        "name": "QueryRecord",
+        "comments": "",
+        "position": { "x": 392.0, "y": -120.0 },
+        "type": "org.apache.nifi.processors.standard.QueryRecord",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "dbf-default-precision": "10",
+          "record-writer": "1a418413-fd65-31ba-ba1b-ab5883e24110",
+          "record-reader": "99d1d210-ebf7-3475-bf3f-d7e1c2039785",
+          "include-zero-record-flowfiles": "true",
+          "reacciones_unicas": "SELECT DISTINCT usuario_id, publicacion_id, tipo_reaccion, fecha FROM FLOWFILE",
+          "dbf-default-scale": "0"
+        },
+        "propertyDescriptors": {
+          "dbf-default-precision": {
+            "name": "dbf-default-precision",
+            "displayName": "Default Decimal Precision",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-writer": {
+            "name": "record-writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "record-reader": {
+            "name": "record-reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "include-zero-record-flowfiles": {
+            "name": "include-zero-record-flowfiles",
+            "displayName": "Include Zero Record FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "reacciones_unicas": {
+            "name": "reacciones_unicas",
+            "displayName": "reacciones_unicas",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dbf-default-scale": {
+            "name": "dbf-default-scale",
+            "displayName": "Default Decimal Scale",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": ["original"],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "321979f1-623a-3d14-a0e7-10f71bfd3d56",
+        "instanceIdentifier": "2325fd20-01a2-1000-ce3f-e0883cc64733",
+        "name": "",
+        "source": {
+          "id": "002e865d-b8e4-3e5b-ac4c-d89e9d23c169",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "GetMongo",
+          "comments": "",
+          "instanceIdentifier": "2322e5cf-01a2-1000-bf02-4ebec380bd71"
+        },
+        "destination": {
+          "id": "c7b78d34-1d40-3c95-8ec7-c1533d7fac1e",
+          "type": "FUNNEL",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "2325e223-01a2-1000-e4a4-7728795f9909"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": ["failure"],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "9cd25cb3-d6d1-393e-ad12-c847c67894df",
+        "instanceIdentifier": "232933bb-01a2-1000-5929-c6487dc8e9a9",
+        "name": "",
+        "source": {
+          "id": "87f701b5-48cb-3058-911e-9e98d12b4e8b",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "QueryRecord",
+          "comments": "",
+          "instanceIdentifier": "23231f4f-01a2-1000-393f-9551a9b0f64f"
+        },
+        "destination": {
+          "id": "c7b78d34-1d40-3c95-8ec7-c1533d7fac1e",
+          "type": "FUNNEL",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "2325e223-01a2-1000-e4a4-7728795f9909"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": ["failure"],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "ee866ec6-1d5d-31c1-a192-fb68e86b8dc4",
+        "instanceIdentifier": "23299c50-01a2-1000-8138-144b159c6ed5",
+        "name": "",
+        "source": {
+          "id": "e6dd211c-16be-38ce-8d4c-0f80d31582d1",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "PutMongoRecord",
+          "comments": "",
+          "instanceIdentifier": "23235083-01a2-1000-0df2-4fe201339d35"
+        },
+        "destination": {
+          "id": "c7b78d34-1d40-3c95-8ec7-c1533d7fac1e",
+          "type": "FUNNEL",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "Funnel",
+          "comments": "",
+          "instanceIdentifier": "2325e223-01a2-1000-e4a4-7728795f9909"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": ["failure"],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "324d4ae6-c035-3bf1-aedd-d5c880138359",
+        "instanceIdentifier": "232d3b66-01a2-1000-83f9-dcf2a9a3c563",
+        "name": "",
+        "source": {
+          "id": "87f701b5-48cb-3058-911e-9e98d12b4e8b",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "QueryRecord",
+          "comments": "",
+          "instanceIdentifier": "23231f4f-01a2-1000-393f-9551a9b0f64f"
+        },
+        "destination": {
+          "id": "e6dd211c-16be-38ce-8d4c-0f80d31582d1",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "PutMongoRecord",
+          "comments": "",
+          "instanceIdentifier": "23235083-01a2-1000-0df2-4fe201339d35"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": ["reacciones_unicas"],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "1cdefbca-a6d4-35ad-ba5b-5d12a4f764a8",
+        "instanceIdentifier": "2325ae0b-01a2-1000-730f-72d1b287737f",
+        "name": "",
+        "source": {
+          "id": "002e865d-b8e4-3e5b-ac4c-d89e9d23c169",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "GetMongo",
+          "comments": "",
+          "instanceIdentifier": "2322e5cf-01a2-1000-bf02-4ebec380bd71"
+        },
+        "destination": {
+          "id": "87f701b5-48cb-3058-911e-9e98d12b4e8b",
+          "type": "PROCESSOR",
+          "groupId": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a",
+          "name": "QueryRecord",
+          "comments": "",
+          "instanceIdentifier": "23231f4f-01a2-1000-393f-9551a9b0f64f"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": ["success"],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      }
+    ],
+    "labels": [],
+    "funnels": [
+      {
+        "identifier": "c7b78d34-1d40-3c95-8ec7-c1533d7fac1e",
+        "instanceIdentifier": "2325e223-01a2-1000-e4a4-7728795f9909",
+        "position": { "x": -200.0, "y": -8.0 },
+        "componentType": "FUNNEL",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      }
+    ],
+    "controllerServices": [
+      {
+        "identifier": "3b90db6c-363c-3736-b94a-8427c55a2296",
+        "instanceIdentifier": "22f50153-01a2-1000-6734-3e55ce329fd5",
+        "name": "MongoAlumno",
+        "comments": "",
+        "type": "org.apache.nifi.mongodb.MongoDBControllerService",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-mongodb-services-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "ssl-context-service": null,
+          "ssl-client-auth": "REQUIRED",
+          "Database User": "alumno",
+          "mongo-uri": "mongodb+srv://<ATLAS_HOST>/",
+          "mongo-write-concern": "ACKNOWLEDGED"
+        },
+        "propertyDescriptors": {
+          "ssl-context-service": {
+            "name": "ssl-context-service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "ssl-client-auth": {
+            "name": "ssl-client-auth",
+            "displayName": "Client Auth",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Database User": {
+            "name": "Database User",
+            "displayName": "Database User",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "mongo-uri": {
+            "name": "mongo-uri",
+            "displayName": "Mongo URI",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Password": {
+            "name": "Password",
+            "displayName": "Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "mongo-write-concern": {
+            "name": "mongo-write-concern",
+            "displayName": "Write Concern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.mongodb.MongoDBClientService",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-mongodb-client-service-api-nar",
+              "version": "2.0.0"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "99d1d210-ebf7-3475-bf3f-d7e1c2039785",
+        "instanceIdentifier": "23217b0a-01a2-1000-c5ad-431f12774349",
+        "name": "JsonTreeReader",
+        "comments": "",
+        "type": "org.apache.nifi.json.JsonTreeReader",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-record-serialization-services-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "schema-reference-reader": null,
+          "schema-branch": null,
+          "Max String Length": "20 MB",
+          "schema-application-strategy": "SELECTED_PART",
+          "Timestamp Format": null,
+          "schema-inference-cache": null,
+          "Date Format": null,
+          "schema-name": "${schema.name}",
+          "starting-field-strategy": "ROOT_NODE",
+          "schema-registry": null,
+          "starting-field-name": null,
+          "Time Format": null,
+          "schema-access-strategy": "infer-schema",
+          "schema-version": null,
+          "schema-text": "${avro.schema}",
+          "Allow Comments": "false"
+        },
+        "propertyDescriptors": {
+          "schema-reference-reader": {
+            "name": "schema-reference-reader",
+            "displayName": "Schema Reference Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-branch": {
+            "name": "schema-branch",
+            "displayName": "Schema Branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-application-strategy": {
+            "name": "schema-application-strategy",
+            "displayName": "Schema Application Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Timestamp Format": {
+            "name": "Timestamp Format",
+            "displayName": "Timestamp Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-inference-cache": {
+            "name": "schema-inference-cache",
+            "displayName": "Schema Inference Cache",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Date Format": {
+            "name": "Date Format",
+            "displayName": "Date Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-name": {
+            "name": "schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "starting-field-strategy": {
+            "name": "starting-field-strategy",
+            "displayName": "Starting Field Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-registry": {
+            "name": "schema-registry",
+            "displayName": "Schema Registry",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "starting-field-name": {
+            "name": "starting-field-name",
+            "displayName": "Starting Field Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Time Format": {
+            "name": "Time Format",
+            "displayName": "Time Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-access-strategy": {
+            "name": "schema-access-strategy",
+            "displayName": "Schema Access Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-version": {
+            "name": "schema-version",
+            "displayName": "Schema Version",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-text": {
+            "name": "schema-text",
+            "displayName": "Schema Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Allow Comments": {
+            "name": "Allow Comments",
+            "displayName": "Allow Comments",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.serialization.RecordReaderFactory",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-standard-services-api-nar",
+              "version": "2.0.0"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      },
+      {
+        "identifier": "1a418413-fd65-31ba-ba1b-ab5883e24110",
+        "instanceIdentifier": "233590c7-01a2-1000-5c90-bc3fdd206f53",
+        "name": "JsonRecordSetWriter",
+        "comments": "",
+        "type": "org.apache.nifi.json.JsonRecordSetWriter",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-record-serialization-services-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "schema-reference-reader": null,
+          "schema-branch": null,
+          "Allow Scientific Notation": "false",
+          "compression-level": "1",
+          "schema-cache": null,
+          "Timestamp Format": null,
+          "Date Format": null,
+          "Pretty Print JSON": "false",
+          "compression-format": "none",
+          "Schema Write Strategy": "no-schema",
+          "suppress-nulls": "never-suppress",
+          "output-grouping": "output-array",
+          "schema-name": "${schema.name}",
+          "schema-registry": null,
+          "Time Format": null,
+          "schema-access-strategy": "inherit-record-schema",
+          "schema-version": null,
+          "schema-text": "${avro.schema}",
+          "Schema Reference Writer": null
+        },
+        "propertyDescriptors": {
+          "schema-reference-reader": {
+            "name": "schema-reference-reader",
+            "displayName": "Schema Reference Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-branch": {
+            "name": "schema-branch",
+            "displayName": "Schema Branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Allow Scientific Notation": {
+            "name": "Allow Scientific Notation",
+            "displayName": "Allow Scientific Notation",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "compression-level": {
+            "name": "compression-level",
+            "displayName": "Compression Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-cache": {
+            "name": "schema-cache",
+            "displayName": "Schema Cache",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Timestamp Format": {
+            "name": "Timestamp Format",
+            "displayName": "Timestamp Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Date Format": {
+            "name": "Date Format",
+            "displayName": "Date Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Pretty Print JSON": {
+            "name": "Pretty Print JSON",
+            "displayName": "Pretty Print JSON",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "compression-format": {
+            "name": "compression-format",
+            "displayName": "Compression Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Write Strategy": {
+            "name": "Schema Write Strategy",
+            "displayName": "Schema Write Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "suppress-nulls": {
+            "name": "suppress-nulls",
+            "displayName": "Suppress Null Values",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "output-grouping": {
+            "name": "output-grouping",
+            "displayName": "Output Grouping",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-name": {
+            "name": "schema-name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-registry": {
+            "name": "schema-registry",
+            "displayName": "Schema Registry",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Time Format": {
+            "name": "Time Format",
+            "displayName": "Time Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-access-strategy": {
+            "name": "schema-access-strategy",
+            "displayName": "Schema Access Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-version": {
+            "name": "schema-version",
+            "displayName": "Schema Version",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "schema-text": {
+            "name": "schema-text",
+            "displayName": "Schema Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Reference Writer": {
+            "name": "Schema Reference Writer",
+            "displayName": "Schema Reference Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.serialization.RecordSetWriterFactory",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-standard-services-api-nar",
+              "version": "2.0.0"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "7fe324fd-c6d0-33af-9ea3-408fe2aaa27a"
+      }
+    ],
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {},
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}

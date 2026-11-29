@@ -1,0 +1,5 @@
+.env
+salida/
+*.zip
+*.pdf
+informe/*
